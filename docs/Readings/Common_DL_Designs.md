@@ -87,7 +87,7 @@ flowchart TB
   class enc,dec redbox;
 ```
 
-以上经典 Flow 在架构上有限制、因为必须保证可逆性和行列式的易计算性，**Flow Matching** 则无此限制。简而言之：求解一个 ODE，用以多步生成图片。
+以上经典 Flow 在架构上有限制、因为必须保证可逆性和行列式的易计算性。**Flow Matching** 则无此限制，简而言之：求解一个 ODE，用以多步生成图片。
 
 
 ## Diffusion Model
