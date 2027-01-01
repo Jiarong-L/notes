@@ -24,17 +24,8 @@ img{
 关于DL的基础，可以参考 [CS231n 课程笔记](https://cs231n.github.io/) ，[深度学习（花书 Ian Goodfellow）](https://github.com/exacity/deeplearningbook-chinese)，[Easy-RL](https://datawhalechina.github.io/easy-rl/)
 
 
-## Transformer
+## Transformer [.ipynb](https://github.com/Jiarong-L/GAN_tutorial/blob/main/Basis/Transformer_PyTorch.ipynb)
 
-[Attention Is All You Need -- Figure 1: The Transformer](https://arxiv.org/pdf/1706.03762)
-
-[一个简单的数值示例 .ipynb](https://github.com/Jiarong-L/GAN_tutorial/blob/main/Basis/Transformer_PyTorch.ipynb)
-
-Multi Head Attention 就是将多个并行输出的 Attention 进行 weighted sum
-
-如果 K、Q 均来自同一组输入，称之为自注意力（self-attention）
-
-------------------------------------------------------------------------------------------------------------------------------
 
 $attention = softmax(\frac{QK'}{\sqrt{d_K}})V$
 
@@ -51,10 +42,13 @@ V = input @ W_V    ## value [batch, seq_len, d_k]
 注：NLP中我们会将句子拆成一系列tokens、每个token就是一个向量（token_embd，论文里写成 d_model）
 ```
 
-上文的 token_embd 中也可以附上 **Positional Encoding** 信息，即将 Transformer 的输入变成 ```concat(token_emb, position_enc)```
+* Multi Head Attention 就是将多个并行输出的 Attention 进行 weighted sum
 
-$PE_{(pos,2i)} = sin(pos/10000^{2i/d_{token}})$   
-$PE_{(pos,2i+1)} = cos(pos/10000^{2i/d_{token}})$  
+* 如果 K、Q 均来自同一组输入，称之为自注意力（self-attention）
+
+* 作为输入的 token_embd 可以附上 **Positional Encoding** 信息： `concat(token_emb, position_enc)`
+  - $PE_{(pos,2i)} = sin(pos/10000^{2i/d_{token}})$   
+  - $PE_{(pos,2i+1)} = cos(pos/10000^{2i/d_{token}})$  
 
 其中，$pos$指token在句子中的定位，$i$指在token向量中的定位
 
@@ -69,7 +63,7 @@ $PE_{(pos,2i+1)} = cos(pos/10000^{2i/d_{token}})$
 
 （忽略论文的公式吧，反正图像loss最终还是MSE）
 
-最近好像流行 Flow Model？（[主流生成模型](https://1wata.github.io/2025/05/20/ai/generative_ai/normalizing_flow_models/)）
+最近好像流行 Flow Model？
 
 
 ## Autoregressive Models
