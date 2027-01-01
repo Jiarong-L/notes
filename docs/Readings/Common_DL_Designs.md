@@ -146,11 +146,13 @@ $p(x_t) = \prod \limits_{i=1}^{t-1} p(x_i|x_1, x_2, ... , x_{i-1})$
 
 $y_t = c + \sum \limits_{i=1}^{p}\phi_i y_{t-i} + \epsilon_t$
 
-对于文本：给定前面的文本，预测下一个词（似乎从很久之前的RNN/LSTM起就是这样？当前几乎所有主流LLM的核心生成范式都是自回归）
+以文本为例，当前几乎所有主流LLM的核心生成范式都是自回归：给定前面的文本，预测下一个词（似乎从很久之前的RNN/LSTM起就是这样？）
 
 ## Multimodel ML
 
 [多模态学习 - 知乎](https://zhuanlan.zhihu.com/p/582878508)
+
+
 
 
 ## Few Shot Learning
