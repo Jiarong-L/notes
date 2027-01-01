@@ -56,7 +56,7 @@ $PE_{(pos,2i+1)} = cos(pos/10000^{2i/d_{token}})$
 
 ## Flow Model
 
-Flow Model 在“给定初始噪声/隐变量之后”的生成映射是确定性的。
+Flow Model 的生成映射是确定性的，它的不确定性来自隐变量（“初始噪声”）。
 
 
 图示经典 **Normalizing Flows** 是一个**可逆且可微**的确定性映射，Encoder $z=f_\theta(x)$ 与 Decoder $x=f_\theta^{-1}(z)$ 共用一个网络。
