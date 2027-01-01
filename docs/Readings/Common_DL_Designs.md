@@ -125,7 +125,7 @@ flowchart LR
   style col fill:none,stroke:none
 ```
 
-相比于必须生成全量序列的经典模型[DDPM](https://arxiv.org/pdf/2006.11239)采样过程 $q(x_{t-1} |x_{t})$，[DDIM](https://www.cnblogs.com/myhz/p/18265650) 在 AddNoise 时进行跳步、可以只取子序列，即直接 $x_{t} = \sqrt{\bar{\alpha}_{t}}\,\hat{x}_0 + \sqrt{1-\bar{\alpha}_{t}}\,\varepsilon_\theta$
+相比于必须生成全量序列的经典模型[DDPM](https://arxiv.org/pdf/2006.11239)采样过程 $q(x_{t-1} |x_{t})$，[DDIM](https://www.cnblogs.com/myhz/p/18265650) 在 AddNoise 时进行跳步、可以只取子序列，即直接 $x_t = \sqrt{\bar{\alpha}_t}\,\hat{x}_0 + \sqrt{1-\bar{\alpha}_t}\,\varepsilon_\theta$
 
 如果认为 Pixel Space 中的操作计算量巨大，加噪/去噪也可以发生在 Latent Space 中，例如：[Stable Diffusion](https://arxiv.org/pdf/2112.10752), DALL-E Series ([1](https://arxiv.org/pdf/2102.12092), [2](https://arxiv.org/pdf/2204.06125))
 
