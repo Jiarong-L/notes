@@ -19,7 +19,7 @@ img{
 </style>
 
 
-一些经常被使用的设计
+一些经常被使用的设计，它们通常会自由组合
 
 关于DL的基础，可以参考 [CS231n 课程笔记](https://cs231n.github.io/) ，[深度学习（花书 Ian Goodfellow）](https://github.com/exacity/deeplearningbook-chinese)，[Easy-RL](https://datawhalechina.github.io/easy-rl/)
 
@@ -94,13 +94,48 @@ flowchart TB
 
 从噪音生成图像/学习如何**渐进式的**去噪：```T=t (Noise) --> T=t-1 (Less Noisy) --> ...  --> T=0 (Original Image)```
 
-训练过程即：```AddNoise --> (Noise) --> Denoise```
+训练过程即：AddNoise --> ```(Noise)``` --> Denoise
 
-经典模型：[DDPM](https://zhuanlan.zhihu.com/p/563661713)的去噪过程通常需要迭代1000步、适合高质量图像生成；[DDIM](https://www.cnblogs.com/myhz/p/18265650)加快生成速度（通常只需50-100步）、但在复杂纹理上略逊
+```mermaid
+flowchart LR
+  subgraph Denoise["Denoise (one step)"]
+    direction LR
+    Img["Img <sub>T=t</sub>"]:::gray --> NoisePredictor["NoisePredictor <br> U-net/Transformer/..."]:::green
+    Prompt:::plain --> TextEncoder
+    TextEncoder --> Text_emb:::plain
+    Text_emb --> NoisePredictor
+    Timestep["T=t"]:::plain --> NoisePredictor
 
-（忽略论文的公式吧，反正图像loss最终还是MSE）
+    subgraph col[" "]
+      direction TB
+      Minus(("-")):::blue
+      Noise["Noise <sub>Pred</sub>"]:::gray
+    end
 
+    NoisePredictor --> Noise
+    Img --> Minus
+    Noise --> Minus
+    Minus --> ImgNext["Img <sub>T=t-1</sub>"]:::gray
+  end
 
+  classDef gray  fill:#d3d3d3,stroke:#333,color:#000
+  classDef green fill:#90ee90,stroke:#333,color:#000
+  classDef blue  fill:#87ceeb,stroke:#333,color:#000
+  classDef plain fill:none,stroke:none,color:#000
+  style col fill:none,stroke:none
+```
+
+相比于必须生成全量序列的经典模型[DDPM](https://arxiv.org/pdf/2006.11239)采样过程 $q(x_{t-1} |x_{t})$，[DDIM](https://www.cnblogs.com/myhz/p/18265650) 在 AddNoise 时进行跳步、可以只取子序列，即直接 $x_{t} = \sqrt{\bar{\alpha}_{t}}\,\hat{x}_0 + \sqrt{1-\bar{\alpha}_{t}}\,\varepsilon_\theta$
+
+如果认为 Pixel Space 中的操作计算量巨大，加噪/去噪也可以发生在 Latent Space 中，例如：[Stable Diffusion](https://arxiv.org/pdf/2112.10752), DALL-E Series ([1](https://arxiv.org/pdf/2102.12092), [2](https://arxiv.org/pdf/2204.06125))
+
+另一方面，[Imagen](https://arxiv.org/pdf/2205.11487) 则选择优化 Text_emb 来提供更加准确的语义关系（i.e. 增大 Text Encoder 的规模），似乎比增大图像扩散模型能更加有效的提升图片生成质量
+
+----------------------
+
+对齐图像与文本：CLIP score = `Text_emb ↔ Img_emb` 间的距离
+
+对齐图像与图像：FID = `真实图像的分布 ↔ 生成图像的分布` 间的距离
 
 
 ## Autoregressive Models
