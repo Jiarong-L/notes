@@ -19,7 +19,7 @@ img{
 </style>
 
 
-一些经常被使用的设计，它们通常会自由组合
+一些经常被使用的设计，它们通常可以自由组合
 
 关于DL的基础，可以参考 [CS231n 课程笔记](https://cs231n.github.io/) ，[深度学习（花书 Ian Goodfellow）](https://github.com/exacity/deeplearningbook-chinese)，[Easy-RL](https://datawhalechina.github.io/easy-rl/)
 
@@ -150,9 +150,17 @@ $y_t = c + \sum \limits_{i=1}^{p}\phi_i y_{t-i} + \epsilon_t$
 
 ## Multimodel ML
 
-[多模态学习 - 知乎](https://zhuanlan.zhihu.com/p/582878508)
+多模态模型的目标是同时感知、理解并生成多种异构信息（如文本、图像、音频、传感器信号等），关键在于显式或隐式的**让不同模态处于同一个语义空间（或建立语义对应关系）**。另：[一些基础概念 - 知乎](https://zhuanlan.zhihu.com/p/582878508)
 
+```text
+第一代：判别模型，证明了跨模态语义空间可以对齐，e.g. 文本是否与图匹配 
+第二代：桥接的生成模型，e.g. “编码器—投影器—LLM” 看图说话
+第三代：原生多模态，e.g. 把所有模态都统一离散化到同一个表示空间，然后从零开始训练一个单一的Transformer
+```
 
+Hints：tokenizer 算是得到每个模态的有损压缩（也可以用VAE/GAN来训练它），需要保证表示本身的内在完备性、但不用承担跨模态的显式对齐。
+
+第三代更优，可能是因为它的理解和生成使用同一个模型（第二代中，编码/解码是独立的、可以分开训练）
 
 
 ## Few Shot Learning
